@@ -1,0 +1,12 @@
+[flake8]
+exclude =
+	.git,
+	__pycache__,
+	build,
+	dist,
+	*.egg-info,
+	mazegen_src/build,
+	mazegen_src/dist,
+	venv,
+	.env,
+	VENV

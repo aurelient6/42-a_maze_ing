@@ -1,0 +1,22 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+*.egg
+tests/
+
+# Type checking / testin caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+#VE
+venv/
+.venv
+env/
+VENV
+
+#Generated maze output
+maze.txt
