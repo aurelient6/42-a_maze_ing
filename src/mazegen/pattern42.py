@@ -1,6 +1,33 @@
 from .maze import Maze
 
 
+def get_pattern_42_cells(width: int, height: int) -> list[tuple[int, int]]:
+    """Return the cells reserved for the centered 42 pattern."""
+    if height < 7 or width < 9:
+        return []
+
+    if width % 2 == 1:
+        mid_x = (width - 1) // 2
+    else:
+        mid_x = width // 2 - 1
+
+    if height % 2 == 1:
+        mid_y = (height - 1) // 2
+    else:
+        mid_y = height // 2 - 1
+
+    return [
+        (mid_x - 1, mid_y), (mid_x - 2, mid_y), (mid_x - 3, mid_y),
+        (mid_x - 3, mid_y - 1), (mid_x - 3, mid_y - 2),
+        (mid_x - 1, mid_y + 1), (mid_x - 1, mid_y + 2),
+        (mid_x + 1, mid_y), (mid_x + 2, mid_y), (mid_x + 3, mid_y),
+        (mid_x + 3, mid_y - 1), (mid_x + 3, mid_y - 2),
+        (mid_x + 2, mid_y - 2), (mid_x + 1, mid_y - 2),
+        (mid_x + 1, mid_y + 1), (mid_x + 1, mid_y + 2),
+        (mid_x + 2, mid_y + 2), (mid_x + 3, mid_y + 2),
+    ]
+
+
 def pattern_42(maze: Maze) -> None:
     """
     Reserve cells for the "42" pattern in the maze.
@@ -19,29 +46,4 @@ def pattern_42(maze: Maze) -> None:
         maze: The Maze object. Modified in-place by adding to pattern_42 list.
               If maze is too small, no modification occurs.
     """
-    if maze.height < 7 or maze.width < 9:
-        return
-
-    if maze.width % 2 == 1:
-        mid_x = (maze.width - 1) // 2
-    else:
-        mid_x = maze.width // 2 - 1
-
-    if maze.height % 2 == 1:
-        mid_y = (maze.height - 1) // 2
-    else:
-        mid_y = maze.height // 2 - 1
-
-    pattern = []
-    pattern = [
-        (mid_x - 1, mid_y), (mid_x - 2, mid_y), (mid_x - 3, mid_y),
-        (mid_x - 3, mid_y - 1), (mid_x - 3, mid_y - 2),
-        (mid_x - 1, mid_y + 1), (mid_x - 1, mid_y + 2),
-        (mid_x + 1, mid_y), (mid_x + 2, mid_y), (mid_x + 3, mid_y),
-        (mid_x + 3, mid_y - 1), (mid_x + 3, mid_y - 2),
-        (mid_x + 2, mid_y - 2), (mid_x + 1, mid_y - 2),
-        (mid_x + 1, mid_y + 1), (mid_x + 1, mid_y + 2),
-        (mid_x + 2, mid_y + 2), (mid_x + 3, mid_y + 2),
-    ]
-
-    maze.pattern_42 = pattern
+    maze.pattern_42 = get_pattern_42_cells(maze.width, maze.height)

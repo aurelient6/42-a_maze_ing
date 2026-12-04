@@ -63,7 +63,7 @@ class MazeGenerator:
             maze.cells[y1][x1].walls["north"] = True
             maze.cells[y2][x2].walls["south"] = True
 
-    def _is_valid(self, pos: tuple, maze: Maze) -> bool:
+    def _is_valid(self, pos: tuple[int, int], maze: Maze) -> bool:
         """Checks whether a position is inside the maze."""
         x, y = pos
         return 0 <= x < maze.width and 0 <= y < maze.height

@@ -53,6 +53,9 @@ OUTPUT_FILE=maze.txt # Output filename
 PERFECT=True # Perfect maze (True) or Pac-Man mode (False)
 ```
 
+When the maze is large enough to contain the centered 42 pattern, `ENTRY` and
+`EXIT` must not be placed on one of its reserved cells.
+
 For the field PERFECT, the parser authorize to put True/False, or 0/1, or yes/no
 
 **Optional keys:**

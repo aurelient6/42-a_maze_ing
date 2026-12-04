@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 from .errors import ConfigError
+from src.mazegen.pattern42 import get_pattern_42_cells
 
 MANDATORY_KEYS = {"WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT"}
 TRUE_VALUES = {"yes", "1", "true", "on"}
@@ -247,6 +248,12 @@ def parse_config(path: str) -> Appconfig:
     check_within_bounds("EXIT", exit, width, height)
     if entry == exit:
         raise ConfigError("ENTRY and EXIT must be different cells")
+    pattern_cells = set(get_pattern_42_cells(width, height))
+    for key, coord in (("ENTRY", entry), ("EXIT", exit)):
+        if coord in pattern_cells:
+            raise ConfigError(
+                f"{key} {coord} cannot overlap the 42 pattern"
+            )
     if not output_file:
         raise ConfigError("OUTPUT_FILE must not be empty")
     perfect = parse_bool(raw, "PERFECT")
